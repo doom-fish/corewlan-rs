@@ -78,7 +78,7 @@ private final class WiFiClientDelegateBridge: NSObject, CWEventDelegate {
     }
 }
 
-private var delegateAssociationKey: UInt8 = 0
+private nonisolated(unsafe) var delegateAssociationKey: UInt8 = 0
 
 @_cdecl("cwrs_wifi_client_shared")
 public func cwrs_wifi_client_shared() -> UnsafeMutableRawPointer? {
